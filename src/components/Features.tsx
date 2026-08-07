@@ -1,11 +1,13 @@
 import React from 'react';
-import { 
-  BoltIcon, 
-  LightBulbIcon, 
-  PaintBrushIcon, 
-  RocketLaunchIcon, 
+import {
+  BoltIcon,
+  LightBulbIcon,
+  PaintBrushIcon,
+  RocketLaunchIcon,
   CommandLineIcon,
-  SparklesIcon 
+  SparklesIcon,
+  WrenchScrewdriverIcon,
+  DocumentDuplicateIcon,
 } from '@heroicons/react/24/outline';
 
 interface Feature {
@@ -24,33 +26,45 @@ const features: Feature[] = [
   },
   {
     name: 'Smart Prompts',
-    description: 'Guided setup with intelligent defaults. The CLI asks the right questions and provides sensible suggestions.',
+    description: 'Guided setup with intelligent defaults and inline validation. The CLI asks the right questions — and re-prompts on typos instead of exiting.',
     icon: LightBulbIcon,
     color: 'text-purple-600 bg-purple-100',
   },
   {
     name: 'Variable Templating',
-    description: 'Dynamic file and content generation. Customize your project structure with powerful templating variables.',
+    description: 'Dynamic file and content generation with {{variable}} substitution and conditional blocks. Customize every aspect of your project structure.',
     icon: PaintBrushIcon,
     color: 'text-pink-600 bg-pink-100',
   },
   {
     name: 'Deploy Ready',
-    description: 'Built-in support for Vercel, Netlify, and Cloudflare Pages. Go from development to production seamlessly.',
+    description: 'Built-in support for Vercel, Netlify, Cloudflare Pages, Railway, and more. Go from development to production with guided instructions.',
     icon: RocketLaunchIcon,
     color: 'text-primary-600 bg-primary-100',
   },
   {
-    name: 'Modern Stack',
-    description: 'React 18, TypeScript, Vite, custom CSS, and more. Built with the latest and greatest web technologies.',
+    name: 'Any Package Manager',
+    description: 'Use npm, yarn, pnpm, or bun — just pass --pm <manager>. The CLI substitutes install commands everywhere, including hooks.',
     icon: CommandLineIcon,
     color: 'text-secondary-600 bg-secondary-100',
   },
   {
     name: 'AI Integration',
-    description: 'Built-in Gemini CLI support for generating custom components, sample data, and project customization.',
+    description: 'Built-in Gemini CLI support for generating custom components, sample data, and project customization right after scaffolding.',
     icon: SparklesIcon,
     color: 'text-indigo-600 bg-indigo-100',
+  },
+  {
+    name: 'Dry Run Mode',
+    description: 'Preview every file that would be created with --dry-run before committing. No surprises, no unwanted files.',
+    icon: DocumentDuplicateIcon,
+    color: 'text-emerald-600 bg-emerald-100',
+  },
+  {
+    name: 'User Config (.projexrc)',
+    description: 'Save your name, email, GitHub handle, and preferred package manager in ~/.projexrc. Never type them again.',
+    icon: WrenchScrewdriverIcon,
+    color: 'text-orange-600 bg-orange-100',
   },
 ];
 
@@ -68,27 +82,27 @@ const Features: React.FC = () => {
             ?
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Designed for modern developers who value speed, efficiency, and best practices. 
+            Designed for modern developers who value speed, efficiency, and best practices.
             Every feature is crafted to enhance your development workflow.
           </p>
         </div>
 
         {/* Features Grid */}
-        <div className="grid grid-cols-1 md-grid-cols-2 lg-grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md-grid-cols-2 lg-grid-cols-4 gap-8">
           {features.map((feature, index) => (
             <div
               key={feature.name}
               className="group p-8 rounded-2xl border border-gray-200 hover-border-primary-200 hover-shadow-lg transition-all duration-300 animate-fade-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              style={{ animationDelay: `${index * 0.08}s` }}
             >
               <div className={`inline-flex p-3 rounded-xl ${feature.color} mb-6`}>
                 <feature.icon className="h-6 w-6" />
               </div>
-              
+
               <h3 className="text-xl font-semibold text-gray-900 mb-4 group-hover-text-primary-600 transition-colors">
                 {feature.name}
               </h3>
-              
+
               <p className="text-gray-600 leading-relaxed">
                 {feature.description}
               </p>
@@ -99,7 +113,7 @@ const Features: React.FC = () => {
         {/* Stats Section */}
         <div className="mt-20 grid grid-cols-2 md-grid-cols-4 gap-8 text-center">
           <div className="animate-fade-up" style={{ animationDelay: '0.8s' }}>
-            <div className="text-3xl lg-text-4xl font-bold text-primary-600 mb-2">3</div>
+            <div className="text-3xl lg-text-4xl font-bold text-primary-600 mb-2">7</div>
             <div className="text-gray-600">Templates</div>
           </div>
           <div className="animate-fade-up" style={{ animationDelay: '0.9s' }}>

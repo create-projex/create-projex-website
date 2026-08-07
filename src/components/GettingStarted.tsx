@@ -27,18 +27,22 @@ const steps: Step[] = [
     details: [
       'No global installation required',
       'Always uses the latest version',
-      'Works with npm, yarn, or pnpm'
+      'Works with npm, yarn, pnpm, or bun (--pm flag)'
     ]
   },
   {
     id: 2,
     title: 'Choose Template',
-    description: 'Select from our curated collection of modern templates',
+    description: 'Select from 7 curated templates covering web, API, extension, and desktop',
     icon: CogIcon,
     details: [
-      'Portfolio React - Professional portfolio',
-      'Landing Page - Product marketing site',
-      'Personal Blog - Content-focused blog'
+      'Portfolio React — personal portfolio',
+      'Landing Page — product marketing site',
+      'Personal Blog — Astro + MDX blog',
+      'Next.js SaaS — full-stack app starter',
+      'Express API — REST API with Zod',
+      'Chrome Extension — MV3 + React',
+      'Electron App — cross-platform desktop'
     ]
   },
   {
@@ -95,6 +99,33 @@ const examples = [
 📦 Installing dependencies...
 🎨 Applying customizations...
 ✅ Ready to go! Run 'npm run dev' to start.`
+  },
+  {
+    title: 'Power User Mode',
+    description: 'Dry-run preview + custom package manager',
+    command: `npm create projex@latest -- \\
+  --template nextjs-saas \\
+  --name my-saas \\
+  --pm bun \\
+  --dry-run`,
+    output: `🚀 create-projex
+
+Using template: Next.js SaaS Starter
+
+🔍 Dry run — files that would be created:
+
+→ .env.example
+→ .gitignore
+→ app/layout.tsx
+→ app/page.tsx
+→ app/dashboard/page.tsx
+→ lib/auth.ts
+→ lib/prisma.ts
+→ prisma/schema.prisma
+→ ... (13 files total)
+
+13 file(s) would be created in ./my-saas
+Run without --dry-run to scaffold the project.`
   }
 ];
 

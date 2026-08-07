@@ -1,10 +1,14 @@
 import React from 'react';
-import { 
-  CodeBracketIcon, 
-  GlobeAltIcon, 
+import {
+  CodeBracketIcon,
+  GlobeAltIcon,
   DocumentTextIcon,
   ArrowTopRightOnSquareIcon,
-  StarIcon 
+  StarIcon,
+  ServerIcon,
+  PuzzlePieceIcon,
+  ComputerDesktopIcon,
+  BuildingStorefrontIcon
 } from '@heroicons/react/24/outline';
 
 interface Template {
@@ -17,16 +21,17 @@ interface Template {
   features: string[];
   demoUrl?: string;
   popular?: boolean;
+  isNew?: boolean;
 }
 
 const templates: Template[] = [
   {
     id: 'portfolio-react',
-    name: 'Portfolio React',
-    description: 'Professional portfolio website built with React 18, TypeScript, and custom CSS. Perfect for developers and designers.',
+    name: 'Portfolio Website',
+    description: 'Professional portfolio with projects, skills, and contact sections. Built with React 18 and TypeScript.',
     icon: CodeBracketIcon,
     color: 'from-primary-500 to-primary-600',
-    tags: ['React 18', 'TypeScript', 'Vite', 'Custom CSS'],
+    tags: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS'],
     features: [
       'Dark/Light mode toggle',
       'Responsive design',
@@ -39,33 +44,96 @@ const templates: Template[] = [
   {
     id: 'landing-page',
     name: 'Landing Page',
-    description: 'Modern product landing page with customizable branding, newsletter integration, and smooth animations.',
+    description: 'Marketing landing page with hero, features, pricing, and CTA sections. Fully customisable branding.',
     icon: GlobeAltIcon,
     color: 'from-secondary-500 to-secondary-600',
-    tags: ['React 18', 'TypeScript', 'Vite', 'Custom CSS'],
+    tags: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS'],
     features: [
-      'Customizable brand colors',
+      'Customisable brand colours',
       'Newsletter signup integration',
       'Smooth scroll animations',
       'Fully responsive design',
-      'Performance optimized'
+      'Performance optimised'
     ],
   },
   {
     id: 'personal-blog',
     name: 'Personal Blog',
-    description: 'Content-focused blog with MDX support, built with Astro for optimal performance and SEO.',
+    description: 'Fast static blog with MDX support, built with Astro for optimal performance and SEO.',
     icon: DocumentTextIcon,
     color: 'from-purple-500 to-purple-600',
     tags: ['Astro', 'MDX', 'Tailwind CSS', 'TypeScript'],
     features: [
       'MDX for rich content',
-      'Tag system and pagination',
+      'Tag system and RSS feed',
       'Dark mode support',
-      'Comments system (Giscus/Disqus)',
-      'RSS feed generation',
-      'SEO optimized'
+      'Comments (Giscus / Disqus)',
+      'SEO optimised'
     ],
+  },
+  {
+    id: 'nextjs-saas',
+    name: 'Next.js SaaS Starter',
+    description: 'Full-stack SaaS boilerplate with authentication, database, and a protected dashboard out of the box.',
+    icon: BuildingStorefrontIcon,
+    color: 'from-sky-500 to-sky-600',
+    tags: ['Next.js 15', 'Prisma', 'Auth.js', 'Tailwind CSS'],
+    features: [
+      'GitHub / Google OAuth',
+      'Prisma ORM (SQLite or PostgreSQL)',
+      'Protected dashboard route',
+      'Auth.js v5 session management',
+      'Middleware-based route protection'
+    ],
+    isNew: true,
+  },
+  {
+    id: 'api-express',
+    name: 'Express REST API',
+    description: 'Production-ready REST API starter with Zod validation, error handling, and Vitest tests wired up.',
+    icon: ServerIcon,
+    color: 'from-emerald-500 to-emerald-600',
+    tags: ['Express 5', 'TypeScript', 'Zod', 'Vitest'],
+    features: [
+      'Helmet + CORS security defaults',
+      'Zod request validation middleware',
+      'Typed API response helpers',
+      'Health-check route with tests',
+      'ESM + strict TypeScript'
+    ],
+    isNew: true,
+  },
+  {
+    id: 'chrome-extension',
+    name: 'Chrome Extension',
+    description: 'Manifest V3 Chrome extension with a React popup, options page, background service worker, and content script.',
+    icon: PuzzlePieceIcon,
+    color: 'from-amber-500 to-amber-600',
+    tags: ['MV3', 'React 18', 'TypeScript', 'Vite'],
+    features: [
+      'Popup + options page (React)',
+      'Background service worker',
+      'Content script with IPC',
+      'Vite multi-entry build',
+      'Chrome types included'
+    ],
+    isNew: true,
+  },
+  {
+    id: 'electron-app',
+    name: 'Electron Desktop App',
+    description: 'Cross-platform desktop app with Electron 32, React renderer, IPC communication, and electron-builder packaging.',
+    icon: ComputerDesktopIcon,
+    color: 'from-rose-500 to-rose-600',
+    tags: ['Electron 32', 'React 18', 'TypeScript', 'electron-vite'],
+    features: [
+      'Main + preload + renderer split',
+      'Context-isolated IPC bridge',
+      'electron-vite hot reload',
+      'electron-builder packaging',
+      'Mac / Windows / Linux targets'
+    ],
+    isNew: true,
   },
 ];
 
@@ -82,7 +150,7 @@ const Templates: React.FC = () => {
             </span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Production-ready templates built with modern technologies and best practices. 
+            7 production-ready templates built with modern technologies and best practices.
             Each template is carefully crafted and regularly updated.
           </p>
         </div>
@@ -95,16 +163,22 @@ const Templates: React.FC = () => {
               className={`relative bg-white rounded-2xl border border-gray-200 hover-border-primary-200 hover-shadow-xl transition-all duration-300 overflow-hidden animate-fade-up ${
                 template.popular ? 'ring-2 ring-primary-200' : ''
               }`}
-              style={{ animationDelay: `${index * 0.1}s` }}
+              style={{ animationDelay: `${index * 0.08}s` }}
             >
-              {template.popular && (
-                <div className="absolute top-4 right-4 z-10">
+              {/* Badges */}
+              <div className="absolute top-4 right-4 z-10 flex flex-col gap-2 items-end">
+                {template.popular && (
                   <div className="bg-primary-600 text-white px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1">
                     <StarIcon className="h-3 w-3" />
                     Popular
                   </div>
-                </div>
-              )}
+                )}
+                {template.isNew && (
+                  <div className="bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-medium">
+                    New
+                  </div>
+                )}
+              </div>
 
               <div className="p-8">
                 {/* Icon */}
@@ -143,7 +217,7 @@ const Templates: React.FC = () => {
 
                 {/* Action Buttons */}
                 <div className="flex gap-3">
-                  <button 
+                  <button
                     className="flex-1 bg-gray-900 hover-bg-gray-800 text-white px-4 py-3 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center gap-2"
                     onClick={() => navigator.clipboard.writeText(`npm create projex@latest -- --template ${template.id} --yes`)}
                   >
