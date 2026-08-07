@@ -9,7 +9,7 @@ const Hero: React.FC = () => {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 bg-primary-100 text-primary-700 px-4 py-2 rounded-full text-sm font-medium mb-8">
             <RocketLaunchIcon className="h-4 w-4" />
-            <span>v0.2.0 - Now with AI Integration</span>
+            <span>v0.3.0 — 7 Templates · --pm · --dry-run · .projexrc</span>
           </div>
 
           {/* Hero Title */}
