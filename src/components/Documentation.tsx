@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { 
   CommandLineIcon,
@@ -90,6 +92,36 @@ const templateOptions: Option[] = [
   { flag: '--platform <target>', description: 'Build platform (electron-app)', type: 'all|mac|windows|linux' },
 ];
 
+const Section: React.FC<{
+  id: string;
+  title: string;
+  icon: React.ComponentType<{ className?: string }>;
+  isExpanded: boolean;
+  onToggle: () => void;
+  children: React.ReactNode;
+}> = ({ id, title, icon: Icon, isExpanded, onToggle, children }) => (
+  <div className="border border-gray-200 rounded-xl overflow-hidden">
+    <button
+      onClick={onToggle}
+      aria-expanded={isExpanded}
+      aria-controls={`doc-${id}`}
+      className="w-full flex items-center justify-between p-6 bg-gray-50 hover:bg-gray-100 transition-colors"
+    >
+      <div className="flex items-center gap-3">
+        <Icon className="h-5 w-5 text-primary-600" />
+        <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+      </div>
+      <ChevronDownIcon
+        className={`h-5 w-5 text-gray-500 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+      />
+    </button>
+    {/* Always rendered (hidden when collapsed) so the content stays in the HTML for crawlers */}
+    <div id={`doc-${id}`} hidden={!isExpanded} className="p-6 bg-white">
+      {children}
+    </div>
+  </div>
+);
+
 const Documentation: React.FC = () => {
   const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['commands']));
   const [copiedText, setCopiedText] = useState<string | null>(null);
@@ -110,38 +142,11 @@ const Documentation: React.FC = () => {
     setTimeout(() => setCopiedText(null), 2000);
   };
 
-  const Section: React.FC<{ 
-    id: string; 
-    title: string; 
-    icon: React.ComponentType<{ className?: string }>;
-    children: React.ReactNode;
-  }> = ({ id, title, icon: Icon, children }) => {
-    const isExpanded = expandedSections.has(id);
-    
-    return (
-      <div className="border border-gray-200 rounded-xl overflow-hidden">
-        <button
-          onClick={() => toggleSection(id)}
-          className="w-full flex items-center justify-between p-6 bg-gray-50 hover:bg-gray-100 transition-colors"
-        >
-          <div className="flex items-center gap-3">
-            <Icon className="h-5 w-5 text-primary-600" />
-            <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
-          </div>
-          <ChevronDownIcon 
-            className={`h-5 w-5 text-gray-500 transition-transform ${
-              isExpanded ? 'rotate-180' : ''
-            }`} 
-          />
-        </button>
-        {isExpanded && (
-          <div className="p-6 bg-white">
-            {children}
-          </div>
-        )}
-      </div>
-    );
-  };
+  const sectionProps = (id: string) => ({
+    id,
+    isExpanded: expandedSections.has(id),
+    onToggle: () => toggleSection(id),
+  });
 
   return (
     <section id="docs" className="py-20 bg-gray-50">
@@ -164,7 +169,7 @@ const Documentation: React.FC = () => {
         <div className="max-w-4xl mx-auto space-y-6">
           
           {/* Commands Section */}
-          <Section id="commands" title="Commands" icon={CommandLineIcon}>
+          <Section {...sectionProps('commands')} title="Commands" icon={CommandLineIcon}>
             <div className="space-y-8">
               {commands.map((command) => (
                 <div key={command.name} className="border-l-4 border-primary-200 pl-6">
@@ -213,7 +218,7 @@ const Documentation: React.FC = () => {
           </Section>
 
           {/* Global Options Section */}
-          <Section id="global-options" title="Global Options" icon={CogIcon}>
+          <Section {...sectionProps('global-options')} title="Global Options" icon={CogIcon}>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
@@ -243,7 +248,7 @@ const Documentation: React.FC = () => {
           </Section>
 
           {/* Template-Specific Options Section */}
-          <Section id="template-options" title="Template-Specific Options" icon={DocumentTextIcon}>
+          <Section {...sectionProps('template-options')} title="Template-Specific Options" icon={DocumentTextIcon}>
             <p className="text-gray-600 mb-6">
               These options are available for specific templates and can be passed via CLI or answered interactively.
             </p>
@@ -276,7 +281,7 @@ const Documentation: React.FC = () => {
           </Section>
 
           {/* Requirements Section */}
-          <Section id="requirements" title="System Requirements" icon={CogIcon}>
+          <Section {...sectionProps('requirements')} title="System Requirements" icon={CogIcon}>
             <div className="grid md-grid-cols-3 gap-6 mb-8">
               <div className="text-center p-6 bg-gray-50 rounded-xl">
                 <div className="text-2xl font-bold text-primary-600 mb-2">Node.js</div>

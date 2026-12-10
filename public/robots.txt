@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://create-projex.com/sitemap.xml

@@ -8,9 +8,9 @@ Visit the website at: [create-projex.com](https://create-projex.com)
 
 ## 🚀 Built With
 
+- **Next.js (App Router)** - Statically generated pages for SEO
 - **React 19** - Latest React with modern features
 - **TypeScript** - Type safety and better DX
-- **Vite** - Lightning-fast build tool
 - **Custom CSS** - Modern CSS with utility classes and custom design system
 - **Heroicons** - Beautiful SVG icons
 
@@ -35,8 +35,8 @@ npm run dev
 # Build for production
 npm run build
 
-# Preview production build
-npm run preview
+# Serve the production build
+npm run start
 ```
 
 ## 📁 Project Structure
