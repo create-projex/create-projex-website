@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 /* CSS Reset */
 *,
@@ -41,7 +40,7 @@
   --black: #000000;
   
   /* Typography */
-  --font-family: 'Inter', system-ui, sans-serif;
+  --font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
   
   /* Spacing */
   --spacing-1: 0.25rem;

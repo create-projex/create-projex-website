@@ -1,4 +1,8 @@
 import React from 'react';
+import Link from 'next/link';
+import CopyButton from './CopyButton';
+import { BASE_COMMAND, CLI_VERSION } from '@/lib/site';
+import { templates } from '@/data/templates';
 import { ChevronRightIcon, RocketLaunchIcon, CommandLineIcon } from '@heroicons/react/24/outline';
 
 const Hero: React.FC = () => {
@@ -9,7 +13,7 @@ const Hero: React.FC = () => {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 bg-primary-100 text-primary-700 px-4 py-2 rounded-full text-sm font-medium mb-8">
             <RocketLaunchIcon className="h-4 w-4" />
-            <span>v0.3.0 — 7 Templates · --pm · --dry-run · .projexrc</span>
+            <span>v{CLI_VERSION} — {templates.length} Templates · --pm · --dry-run · .projexrc</span>
           </div>
 
           {/* Hero Title */}
@@ -24,19 +28,20 @@ const Hero: React.FC = () => {
           {/* Hero Subtitle */}
           <p className="text-xl lg-text-2xl text-gray-600 max-w-3xl mx-auto mb-10 animate-fade-up" style={{animationDelay: '0.2s'}}>
             A blazing-fast CLI tool to scaffold modern web projects with guided setup, 
-            smart templates, and AI assistance. Get from zero to production in minutes.
+            smart templates, and AI assistance. Use it as a portfolio website generator,
+            landing page generator or blog site maker, and go from zero to production in minutes.
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm-flex-row gap-4 justify-center items-center mb-12 animate-fade-up" style={{animationDelay: '0.4s'}}>
-            <button className="btn-primary text-lg px-8 py-4 group">
+            <Link href="/#getting-started" className="btn-primary text-lg px-8 py-4 group">
               <CommandLineIcon className="h-5 w-5" />
               Get Started
               <ChevronRightIcon className="h-4 w-4 group-hover-translate-x-1 transition-transform" />
-            </button>
-            <button className="btn-secondary text-lg px-8 py-4">
+            </Link>
+            <Link href="/templates" className="btn-secondary text-lg px-8 py-4">
               View Templates
-            </button>
+            </Link>
           </div>
 
           {/* Code Preview */}
@@ -52,7 +57,7 @@ const Hero: React.FC = () => {
               </div>
               <div className="font-mono">
                 <div className="text-gray-400">$</div>
-                <div className="text-secondary-400">npm create projex@latest</div>
+                <div className="text-secondary-400">{BASE_COMMAND}</div>
                 <div className="text-gray-500 text-sm mt-2">
                   ✨ Scaffolding modern web project...<br />
                   🎨 Setting up React + TypeScript + Vite...<br />
@@ -61,14 +66,15 @@ const Hero: React.FC = () => {
               </div>
               
               {/* Copy button */}
-              <button 
+              <CopyButton
+                text={BASE_COMMAND}
+                label="Copy command"
                 className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
-                onClick={() => navigator.clipboard.writeText('npm create projex@latest')}
               >
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
-              </button>
+              </CopyButton>
             </div>
           </div>
         </div>
