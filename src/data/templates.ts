@@ -1,13 +1,13 @@
 import type { ComponentType } from 'react'
-import {
-  CodeBracketIcon,
-  GlobeAltIcon,
-  DocumentTextIcon,
-  ServerIcon,
-  PuzzlePieceIcon,
-  ComputerDesktopIcon,
-  BuildingStorefrontIcon,
-} from '@heroicons/react/24/outline'
+import { Code2, FileText, Globe, Monitor, Puzzle, Server, Store } from 'lucide-react'
+
+const CodeBracketIcon = Code2
+const GlobeAltIcon = Globe
+const DocumentTextIcon = FileText
+const ServerIcon = Server
+const PuzzlePieceIcon = Puzzle
+const ComputerDesktopIcon = Monitor
+const BuildingStorefrontIcon = Store
 
 export interface Faq {
   question: string
@@ -21,8 +21,7 @@ export interface Template {
   slug: string
   name: string
   description: string
-  icon: ComponentType<{ className?: string }>
-  color: string
+  icon: ComponentType<{ size?: number }>
   tags: string[]
   features: string[]
   popular?: boolean
@@ -47,7 +46,6 @@ export const templates: Template[] = [
     description:
       'Professional portfolio with projects, skills, and contact sections. Built with React 18 and TypeScript.',
     icon: CodeBracketIcon,
-    color: 'from-primary-500 to-primary-600',
     tags: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS'],
     features: [
       'Dark/Light mode toggle',
@@ -96,7 +94,6 @@ export const templates: Template[] = [
     description:
       'Marketing landing page with hero, features, pricing, and CTA sections. Fully customisable branding.',
     icon: GlobeAltIcon,
-    color: 'from-secondary-500 to-secondary-600',
     tags: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS'],
     features: [
       'Customisable brand colours',
@@ -144,7 +141,6 @@ export const templates: Template[] = [
     description:
       'Fast static blog with MDX support, built with Astro for optimal performance and SEO.',
     icon: DocumentTextIcon,
-    color: 'from-purple-500 to-purple-600',
     tags: ['Astro', 'MDX', 'Tailwind CSS', 'TypeScript'],
     features: [
       'MDX for rich content',
@@ -192,7 +188,6 @@ export const templates: Template[] = [
     description:
       'Full-stack SaaS boilerplate with authentication, database, and a protected dashboard out of the box.',
     icon: BuildingStorefrontIcon,
-    color: 'from-sky-500 to-sky-600',
     tags: ['Next.js 15', 'Prisma', 'Auth.js', 'Tailwind CSS'],
     features: [
       'GitHub / Google OAuth',
@@ -240,7 +235,6 @@ export const templates: Template[] = [
     description:
       'Production-ready REST API starter with Zod validation, error handling, and Vitest tests wired up.',
     icon: ServerIcon,
-    color: 'from-emerald-500 to-emerald-600',
     tags: ['Express 5', 'TypeScript', 'Zod', 'Vitest'],
     features: [
       'Helmet + CORS security defaults',
@@ -288,7 +282,6 @@ export const templates: Template[] = [
     description:
       'Manifest V3 Chrome extension with a React popup, options page, background service worker, and content script.',
     icon: PuzzlePieceIcon,
-    color: 'from-amber-500 to-amber-600',
     tags: ['MV3', 'React 18', 'TypeScript', 'Vite'],
     features: [
       'Popup + options page (React)',
@@ -336,7 +329,6 @@ export const templates: Template[] = [
     description:
       'Cross-platform desktop app with Electron 32, React renderer, IPC communication, and electron-builder packaging.',
     icon: ComputerDesktopIcon,
-    color: 'from-rose-500 to-rose-600',
     tags: ['Electron 32', 'React 18', 'TypeScript', 'electron-vite'],
     features: [
       'Main + preload + renderer split',

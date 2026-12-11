@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { TemplateGrid, RequestTemplateCta } from '@/components/Templates';
 import JsonLd from '@/components/JsonLd';
+import { Container, PageHero } from '@/components/ui';
 import { templates } from '@/data/templates';
 import { SITE_URL } from '@/lib/site';
 
@@ -35,21 +36,17 @@ export default function TemplatesPage() {
   };
 
   return (
-    <section className="py-20 bg-gray-50">
+    <>
       <JsonLd data={jsonLd} />
-      <div className="container-max section-padding">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl lg-text-5xl font-bold text-gray-900 mb-6">
-            Website &amp; Project Templates
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Generate a portfolio website, landing page, blog, SaaS app, REST API, Chrome extension or
-            Electron app with a single command. Pick a template to see what&apos;s included.
-          </p>
-        </div>
+      <PageHero
+        eyebrow="Templates"
+        title="Website & project templates"
+        lead="Generate a portfolio website, landing page, blog, SaaS app, REST API, Chrome extension or Electron app with a single command. Pick a template to see what's included."
+      />
+      <Container className="pb-8 pt-6">
         <TemplateGrid />
         <RequestTemplateCta />
-      </div>
-    </section>
+      </Container>
+    </>
   );
 }

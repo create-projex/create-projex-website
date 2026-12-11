@@ -1,323 +1,159 @@
-'use client';
+import type { ReactNode } from 'react';
+import { ChevronDown, Cog, FileText, SquareTerminal } from 'lucide-react';
+import CopyButton from './CopyButton';
+import { Container, SectionHeader } from './ui';
+import { commands, globalOptions, templateOptions } from '@/data/docs';
 
-import React, { useState } from 'react';
-import { 
-  CommandLineIcon,
-  DocumentTextIcon,
-  CogIcon,
-  ChevronDownIcon,
-  ClipboardDocumentIcon,
-  CheckIcon
-} from '@heroicons/react/24/outline';
-
-interface Command {
-  name: string;
-  description: string;
-  usage: string;
-  options?: { flag: string; description: string; type?: string }[];
-  examples?: string[];
-}
-
-interface Option {
-  flag: string;
-  description: string;
-  type?: string;
-  default?: string;
-}
-
-const commands: Command[] = [
-  {
-    name: 'create-projex',
-    description: 'Create a new project (default command)',
-    usage: 'create-projex [project-name] [options]',
-    examples: [
-      'create-projex',
-      'create-projex my-app',
-      'create-projex my-portfolio --template portfolio-react --yes'
-    ]
-  },
-  {
-    name: 'templates list',
-    description: 'List all available templates',
-    usage: 'create-projex templates list',
-    examples: ['create-projex templates list', 'create-projex --list']
-  },
-  {
-    name: 'templates info',
-    description: 'Show all variables and options for a specific template',
-    usage: 'create-projex templates info <template-id>',
-    examples: ['create-projex templates info nextjs-saas', 'create-projex --info api-express']
-  },
-  {
-    name: 'doctor',
-    description: 'Check system requirements and setup',
-    usage: 'create-projex doctor [--build-check] [--only <template-id>]',
-    examples: ['create-projex doctor', 'create-projex doctor --build-check', 'create-projex doctor --build-check --only nextjs-saas']
-  }
-];
-
-const globalOptions: Option[] = [
-  { flag: '-t, --template <id>', description: 'Template ID to use', type: 'string' },
-  { flag: '-n, --name <name>', description: 'Project name', type: 'string' },
-  { flag: '-d, --dir <path>', description: 'Output directory', type: 'string' },
-  { flag: '-y, --yes', description: 'Skip all prompts and use defaults', type: 'boolean' },
-  { flag: '--non-interactive', description: 'Fail if any required input is missing', type: 'boolean' },
-  { flag: '--pm <manager>', description: 'Package manager to use', type: 'npm|yarn|pnpm|bun' },
-  { flag: '--dry-run', description: 'Preview files without writing anything', type: 'boolean' },
-  { flag: '--deploy <target>', description: 'Deployment target', type: 'vercel|netlify|cloudflare|none' },
-  { flag: '--open-vscode', description: 'Open the created project in VS Code', type: 'boolean' },
-  { flag: '--var <key=value>', description: 'Set any template-specific variable (repeatable)', type: 'string' },
-  { flag: '--debug', description: 'Enable verbose debug logging', type: 'boolean' },
-];
-
-const templateOptions: Option[] = [
-  { flag: '--router <yes|no>', description: 'Include React Router', type: 'yes|no', default: 'no' },
-  { flag: '--testing <yes|no>', description: 'Include testing setup', type: 'yes|no', default: 'no' },
-  { flag: '--fullName <name>', description: 'Your full name', type: 'string' },
-  { flag: '--title <title>', description: 'Your professional title', type: 'string' },
-  { flag: '--email <email>', description: 'Your email address', type: 'string' },
-  { flag: '--github <username>', description: 'GitHub username', type: 'string' },
-  { flag: '--linkedin <username>', description: 'LinkedIn username', type: 'string' },
-  { flag: '--darkMode <yes|no>', description: 'Include dark mode toggle', type: 'yes|no', default: 'yes' },
-  { flag: '--blog <yes|no>', description: 'Include blog section (portfolio-react)', type: 'yes|no', default: 'no' },
-  { flag: '--animations <yes|no>', description: 'Include scroll animations', type: 'yes|no', default: 'yes' },
-  { flag: '--analytics <yes|no>', description: 'Include Google Analytics', type: 'yes|no', default: 'no' },
-  { flag: '--newsletter <yes|no>', description: 'Include newsletter signup', type: 'yes|no', default: 'no' },
-  { flag: '--deploy <target>', description: 'Deployment platform', type: 'vercel|netlify|github-pages|cloudflare|railway|fly|render|none' },
-  { flag: '--appName <name>', description: 'App display name (nextjs-saas, electron-app)', type: 'string' },
-  { flag: '--database <db>', description: 'Database (nextjs-saas)', type: 'sqlite|postgres' },
-  { flag: '--auth <provider>', description: 'Auth provider (nextjs-saas)', type: 'github|google|email' },
-  { flag: '--apiName <name>', description: 'API name (api-express)', type: 'string' },
-  { flag: '--extensionName <name>', description: 'Extension display name (chrome-extension)', type: 'string' },
-  { flag: '--platform <target>', description: 'Build platform (electron-app)', type: 'all|mac|windows|linux' },
-];
-
-const Section: React.FC<{
-  id: string;
+/** Native <details> section: no JavaScript, and the content stays in the HTML for crawlers. */
+function DocSection({
+  title,
+  icon: Icon,
+  open,
+  children,
+}: {
   title: string;
-  icon: React.ComponentType<{ className?: string }>;
-  isExpanded: boolean;
-  onToggle: () => void;
-  children: React.ReactNode;
-}> = ({ id, title, icon: Icon, isExpanded, onToggle, children }) => (
-  <div className="border border-gray-200 rounded-xl overflow-hidden">
-    <button
-      onClick={onToggle}
-      aria-expanded={isExpanded}
-      aria-controls={`doc-${id}`}
-      className="w-full flex items-center justify-between p-6 bg-gray-50 hover:bg-gray-100 transition-colors"
-    >
-      <div className="flex items-center gap-3">
-        <Icon className="h-5 w-5 text-primary-600" />
-        <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
-      </div>
-      <ChevronDownIcon
-        className={`h-5 w-5 text-gray-500 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
-      />
-    </button>
-    {/* Always rendered (hidden when collapsed) so the content stays in the HTML for crawlers */}
-    <div id={`doc-${id}`} hidden={!isExpanded} className="p-6 bg-white">
-      {children}
-    </div>
-  </div>
-);
-
-const Documentation: React.FC = () => {
-  const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['commands']));
-  const [copiedText, setCopiedText] = useState<string | null>(null);
-
-  const toggleSection = (section: string) => {
-    const newExpanded = new Set(expandedSections);
-    if (newExpanded.has(section)) {
-      newExpanded.delete(section);
-    } else {
-      newExpanded.add(section);
-    }
-    setExpandedSections(newExpanded);
-  };
-
-  const copyToClipboard = async (text: string) => {
-    await navigator.clipboard.writeText(text);
-    setCopiedText(text);
-    setTimeout(() => setCopiedText(null), 2000);
-  };
-
-  const sectionProps = (id: string) => ({
-    id,
-    isExpanded: expandedSections.has(id),
-    onToggle: () => toggleSection(id),
-  });
-
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+  open?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <section id="docs" className="py-20 bg-gray-50">
-      <div className="container-max section-padding">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl lg-text-5xl font-bold text-gray-900 mb-6">
-            Complete{' '}
-            <span className="bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent">
-              Documentation
-            </span>
-          </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Everything you need to know about using create-projex, from basic usage 
-            to advanced configuration options.
-          </p>
-        </div>
+    <details open={open} className="card group overflow-hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+        <span className="flex items-center gap-3">
+          <Icon size={20} className="text-primary-text" />
+          <h3 className="text-lg">{title}</h3>
+        </span>
+        <ChevronDown size={20} aria-hidden="true" className="text-text-secondary transition group-open:rotate-180" />
+      </summary>
+      <div className="border-t border-border p-5">{children}</div>
+    </details>
+  );
+}
 
-        {/* Documentation Sections */}
-        <div className="max-w-4xl mx-auto space-y-6">
-          
-          {/* Commands Section */}
-          <Section {...sectionProps('commands')} title="Commands" icon={CommandLineIcon}>
+function OptionsTable({
+  rows,
+  secondColumn,
+}: {
+  rows: { flag: string; description: string; type?: string; default?: string }[];
+  secondColumn: 'type' | 'default';
+}) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-left text-sm">
+        <thead>
+          <tr className="border-b border-border">
+            <th className="py-3 pr-4 font-bold">Option</th>
+            <th className="py-3 pr-4 font-bold">{secondColumn === 'type' ? 'Type' : 'Default'}</th>
+            <th className="py-3 font-bold">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => {
+            const value = secondColumn === 'type' ? row.type : row.default;
+            return (
+              <tr key={`${row.flag}-${i}`} className="border-b border-border/60 align-top">
+                <td className="whitespace-nowrap py-3 pr-4 font-mono text-[13px] text-primary-text">{row.flag}</td>
+                <td className="py-3 pr-4">{value && <span className="chip">{value}</span>}</td>
+                <td className="py-3 text-text-secondary">{row.description}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export default function Documentation() {
+  return (
+    <section id="docs" className="scroll-mt-20">
+      <Container className="py-14">
+        <SectionHeader
+          eyebrow="Documentation"
+          title="Everything about the CLI"
+          lead="From basic usage to advanced configuration options."
+        />
+
+        <div className="mx-auto max-w-4xl space-y-4">
+          <DocSection title="Commands" icon={SquareTerminal} open>
             <div className="space-y-8">
               {commands.map((command) => (
-                <div key={command.name} className="border-l-4 border-primary-200 pl-6">
-                  <h4 className="text-xl font-semibold text-gray-900 mb-2">{command.name}</h4>
-                  <p className="text-gray-600 mb-4">{command.description}</p>
-                  
-                  <div className="bg-gray-900 text-gray-100 p-4 rounded-lg mb-4 relative">
-                    <div className="font-mono text-sm">{command.usage}</div>
-                    <button
-                      onClick={() => copyToClipboard(command.usage)}
-                      className="absolute top-3 right-3 text-gray-400 hover:text-white"
-                    >
-                      {copiedText === command.usage ? (
-                        <CheckIcon className="h-4 w-4 text-green-400" />
-                      ) : (
-                        <ClipboardDocumentIcon className="h-4 w-4" />
-                      )}
-                    </button>
+                <div key={command.name}>
+                  <h4 className="font-sans text-base font-bold">{command.name}</h4>
+                  <p className="mt-1 text-sm text-text-secondary">{command.description}</p>
+                  <div className="terminal mt-3 flex items-center justify-between gap-3">
+                    <span>{command.usage}</span>
+                    <CopyButton text={command.usage} variant="ghost" ariaLabel={`Copy ${command.name} usage`} />
                   </div>
-
                   {command.examples && (
-                    <div>
-                      <h5 className="font-medium text-gray-900 mb-2">Examples:</h5>
-                      <div className="space-y-2">
-                        {command.examples.map((example, index) => (
-                          <div key={index} className="bg-gray-100 p-3 rounded-lg relative">
-                            <code className="text-sm text-gray-800">{example}</code>
-                            <button
-                              onClick={() => copyToClipboard(example)}
-                              className="absolute top-2 right-2 text-gray-500 hover:text-gray-700"
-                            >
-                              {copiedText === example ? (
-                                <CheckIcon className="h-3 w-3 text-green-600" />
-                              ) : (
-                                <ClipboardDocumentIcon className="h-3 w-3" />
-                              )}
-                            </button>
-                          </div>
+                    <div className="mt-3">
+                      <p className="mb-2 text-sm font-bold">Examples</p>
+                      <ul className="space-y-2">
+                        {command.examples.map((example) => (
+                          <li
+                            key={example}
+                            className="flex items-center justify-between gap-3 rounded-xl border border-border bg-bg px-3 py-2"
+                          >
+                            <code className="overflow-x-auto font-mono text-[13px]">{example}</code>
+                            <CopyButton
+                              text={example}
+                              variant="outline"
+                              ariaLabel={`Copy ${example}`}
+                              className="!h-8 !w-8 shrink-0 !p-0"
+                            />
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </div>
                   )}
                 </div>
               ))}
             </div>
-          </Section>
+          </DocSection>
 
-          {/* Global Options Section */}
-          <Section {...sectionProps('global-options')} title="Global Options" icon={CogIcon}>
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead>
-                  <tr className="border-b border-gray-200">
-                    <th className="text-left py-3 px-4 font-medium text-gray-900">Option</th>
-                    <th className="text-left py-3 px-4 font-medium text-gray-900">Type</th>
-                    <th className="text-left py-3 px-4 font-medium text-gray-900">Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {globalOptions.map((option, index) => (
-                    <tr key={index} className="border-b border-gray-100">
-                      <td className="py-3 px-4 font-mono text-sm text-primary-600">{option.flag}</td>
-                      <td className="py-3 px-4 text-sm text-gray-600">
-                        {option.type && (
-                          <span className="bg-gray-100 px-2 py-1 rounded text-xs">
-                            {option.type}
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-3 px-4 text-sm text-gray-700">{option.description}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Section>
+          <DocSection title="Global options" icon={Cog}>
+            <OptionsTable rows={globalOptions} secondColumn="type" />
+          </DocSection>
 
-          {/* Template-Specific Options Section */}
-          <Section {...sectionProps('template-options')} title="Template-Specific Options" icon={DocumentTextIcon}>
-            <p className="text-gray-600 mb-6">
-              These options are available for specific templates and can be passed via CLI or answered interactively.
+          <DocSection title="Template-specific options" icon={FileText}>
+            <p className="mb-5 text-text-secondary">
+              These options are available for specific templates and can be passed via CLI or answered
+              interactively.
             </p>
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead>
-                  <tr className="border-b border-gray-200">
-                    <th className="text-left py-3 px-4 font-medium text-gray-900">Option</th>
-                    <th className="text-left py-3 px-4 font-medium text-gray-900">Default</th>
-                    <th className="text-left py-3 px-4 font-medium text-gray-900">Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {templateOptions.map((option, index) => (
-                    <tr key={index} className="border-b border-gray-100">
-                      <td className="py-3 px-4 font-mono text-sm text-primary-600">{option.flag}</td>
-                      <td className="py-3 px-4 text-sm text-gray-600">
-                        {option.default && (
-                          <span className="bg-secondary-100 text-secondary-700 px-2 py-1 rounded text-xs">
-                            {option.default}
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-3 px-4 text-sm text-gray-700">{option.description}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Section>
+            <OptionsTable rows={templateOptions} secondColumn="default" />
+          </DocSection>
 
-          {/* Requirements Section */}
-          <Section {...sectionProps('requirements')} title="System Requirements" icon={CogIcon}>
-            <div className="grid md-grid-cols-3 gap-6 mb-8">
-              <div className="text-center p-6 bg-gray-50 rounded-xl">
-                <div className="text-2xl font-bold text-primary-600 mb-2">Node.js</div>
-                <div className="text-gray-600">≥18.17.0</div>
-              </div>
-              <div className="text-center p-6 bg-gray-50 rounded-xl">
-                <div className="text-2xl font-bold text-primary-600 mb-2">npm</div>
-                <div className="text-gray-600">≥8.0.0</div>
-              </div>
-              <div className="text-center p-6 bg-gray-50 rounded-xl">
-                <div className="text-2xl font-bold text-primary-600 mb-2">Git</div>
-                <div className="text-gray-600">Optional</div>
-              </div>
+          <DocSection title="System requirements" icon={Cog}>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {[
+                { name: 'Node.js', value: '≥18.17.0' },
+                { name: 'npm', value: '≥8.0.0' },
+                { name: 'Git', value: 'Optional' },
+              ].map(({ name, value }) => (
+                <div key={name} className="rounded-xl bg-surface-muted p-5 text-center">
+                  <div className="font-heading text-xl font-bold text-primary-text">{name}</div>
+                  <div className="mt-1 text-sm text-text-secondary">{value}</div>
+                </div>
+              ))}
             </div>
 
-            <div className="border-t border-gray-100 pt-8">
-              <h4 className="font-semibold text-gray-900 mb-3">User Config (~/.projexrc)</h4>
-              <p className="text-gray-600 mb-4">
-                Create <code className="bg-gray-100 px-1 py-0.5 rounded text-sm">~/.projexrc</code> to
-                store personal defaults — never type your name or GitHub handle again.
+            <div className="mt-8 border-t border-border pt-6">
+              <h4 className="font-sans text-base font-bold">User config (~/.projexrc)</h4>
+              <p className="mb-4 mt-1 text-sm text-text-secondary">
+                Create <code className="rounded bg-surface-muted px-1.5 py-0.5 font-mono text-[13px]">~/.projexrc</code>{' '}
+                to store personal defaults, so you never type your name or GitHub handle again.
               </p>
-              <div className="bg-gray-900 text-gray-100 p-4 rounded-lg font-mono text-sm">
-                {`{
+              <pre className="terminal">{`{
   "fullName": "Jane Doe",
   "email": "jane@example.com",
   "github": "janedoe",
   "linkedin": "janedoe",
   "packageManager": "pnpm"
-}`}
-              </div>
+}`}</pre>
             </div>
-          </Section>
+          </DocSection>
         </div>
-      </div>
+      </Container>
     </section>
   );
-};
-
-export default Documentation;
+}

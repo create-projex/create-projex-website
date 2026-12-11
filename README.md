@@ -11,13 +11,14 @@ Visit the website at: [create-projex.com](https://create-projex.com)
 - **Next.js (App Router)** - Statically generated pages for SEO
 - **React 19** - Latest React with modern features
 - **TypeScript** - Type safety and better DX
-- **Custom CSS** - Modern CSS with utility classes and custom design system
-- **Heroicons** - Beautiful SVG icons
+- **Tailwind CSS 3** - Utility classes driven by CSS-variable design tokens
+- **lucide-react** - SVG icons
 
 ## ✨ Features
 
 - **Modern Design** - Clean, professional, and responsive
-- **Interactive Elements** - Copy buttons, animations, and smooth scrolling
+- **Light/Dark Theme** - Follows the OS setting, with a saved manual toggle
+- **Interactive Elements** - Copy buttons, template dropdown, and smooth scrolling
 - **Comprehensive Documentation** - Complete CLI reference and guides
 - **Template Showcase** - Detailed information about all available templates
 - **Mobile-Friendly** - Fully responsive design
@@ -43,30 +44,34 @@ npm run start
 
 ```
 src/
+├── app/
+│   ├── layout.tsx          # Root layout, fonts, theme script, metadata
+│   ├── page.tsx            # Home page
+│   ├── globals.css         # Design tokens (light/dark) and component classes
+│   ├── templates/          # /templates index and /templates/[slug] pages
+│   └── sitemap.ts, robots.ts, manifest.ts
 ├── components/
-│   ├── Navbar.tsx          # Navigation with mobile menu
+│   ├── Nav.tsx             # Sticky nav with template dropdown and mobile menu
+│   ├── ThemeToggle.tsx     # Light/dark toggle
 │   ├── Hero.tsx            # Landing section with CTA
 │   ├── Features.tsx        # Feature highlights
-│   ├── Templates.tsx       # Template showcase
-│   ├── GettingStarted.tsx  # Step-by-step guide
+│   ├── Templates.tsx       # Template grid
+│   ├── GettingStarted.tsx  # Step-by-step guide (+ ExampleTabs.tsx)
 │   ├── Documentation.tsx   # CLI reference
-│   └── Footer.tsx          # Footer with links
-├── App.tsx                 # Main app component
-├── main.tsx               # Entry point
-├── index.css              # CSS imports
-├── styles.css             # Base styles and CSS variables
-└── utilities.css          # Utility classes and components
+│   ├── Footer.tsx          # Footer with links
+│   ├── CopyButton.tsx, JsonLd.tsx, ui.tsx
+├── data/                   # Template, SEO and CLI docs content
+└── lib/site.ts             # Site-wide constants
 ```
 
 ## 🎨 Design System
 
-The website uses a cohesive design system with:
+Colors are RGB-triplet CSS variables in `src/app/globals.css` (so Tailwind can apply opacity), with a light and a dark set. `tailwind.config.ts` maps them to utilities such as `bg-surface`, `text-text-secondary` and `bg-primary`.
 
-- **Primary Colors**: Blue gradient (`--primary-500` to `--primary-600`)
-- **Secondary Colors**: Green gradient (`--secondary-500` to `--secondary-600`)
-- **Typography**: Inter font family with custom CSS variables
-- **Animations**: Fade-up animations with staggered delays using CSS keyframes
-- **Components**: Custom CSS utility classes and component-specific styles
+- **Palette**: Teal primary, switched by `data-theme` or the OS preference
+- **Typography**: Bricolage Grotesque (headings), Figtree (body), JetBrains Mono (code), self-hosted via `next/font`
+- **Components**: `card`, `btn-primary`, `btn-outline`, `chip` and `terminal` classes
+- **Accessibility**: Skip link, visible focus rings, reduced-motion support
 
 ## 📱 Responsive Design
 
@@ -89,7 +94,7 @@ The website is fully responsive with breakpoints:
 2. Navigate to the website directory: `cd create-projex-website`
 3. Install dependencies: `npm install`
 4. Start the dev server: `npm run dev`
-5. Open [http://localhost:5173](http://localhost:5173)
+5. Open [http://localhost:3000](http://localhost:3000)
 
 ### Building
 
